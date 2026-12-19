@@ -79,7 +79,25 @@ function purgeOld_(sh) {
   }
 }
 
-function doGet() {
+function doGet(e) {
+  // ?feed=1 : 페이지 하단 '실시간 신청 현황'용 — 최근 실제 접수 8건 (이름·연락처 없음, 테스트 제외)
+  if (e && e.parameter && e.parameter.feed) {
+    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CONFIG.SHEET_NAME);
+    var list = [];
+    if (sh && sh.getLastRow() > 1) {
+      var rows = sh.getRange(2, 1, sh.getLastRow() - 1, 7).getValues();
+      for (var i = rows.length - 1; i >= 0 && list.length < 8; i--) {
+        var r = rows[i];
+        if (!(r[0] instanceof Date) || r[6] === 'Y') continue;
+        list.push({
+          date: Utilities.formatDate(r[0], 'Asia/Seoul', 'MM월 dd일'),
+          age: Math.floor(Number(r[2]) / 10) * 10 + '대',
+          sex: r[3] === '남' ? '남성' : (r[3] === '여' ? '여성' : '')
+        });
+      }
+    }
+    return out_({ ok: true, list: list });
+  }
   return out_({ ok: true, msg: 'running' });
 }
 
