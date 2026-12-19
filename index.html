@@ -216,10 +216,10 @@
       </div>
 
       <div class="field" data-f="agree">
-        <label class="agree agree-all"><input type="checkbox" id="agreeAll"> 전체 동의</label>
-        <label class="agree"><input type="checkbox" class="ag"> [필수] 개인정보 수집·이용
+        <label class="agree agree-all"><input type="checkbox" id="agreeAll"> 전체 동의하기</label>
+        <label class="agree"><input type="checkbox" class="ag"> 개인정보 수집 및 이용동의 (필수)
           <a href="privacy.html#collect" target="_blank" rel="noopener">보기</a></label>
-        <label class="agree"><input type="checkbox" class="ag"> [필수] 개인정보 제3자 제공
+        <label class="agree"><input type="checkbox" class="ag"> 개인정보 제3자 제공동의 (필수)
           <a href="privacy.html#provide" target="_blank" rel="noopener">보기</a></label>
         <div class="err">필수 항목에 동의해 주세요.</div>
       </div>
@@ -230,10 +230,10 @@
   </section>
 
   <footer>
-    본 페이지는 손해평가사 교육과정 상담 신청을 받기 위한 광고 페이지입니다. 신청 정보는 라이프가이드(운영: 유디에이치)가 수집하여 동의 내용에 따라 (주)디제이랩(디비센스)을 거쳐 교육기관에 전달되며, 상담은 교육기관에서 직접 진행합니다. 수강료 전액 환급과 합격전략집 제공은 교육기관의 선착순 이벤트로, 세부 조건은 상담 시 안내받으실 수 있습니다. 합격 후기 이미지는 교육기관이 제공한 자료입니다.<br><br>
-    <b>라이프가이드</b> | 운영: 유디에이치 | 대표 유동현 | 사업자등록번호 458-10-01677<br>
-    경상북도 구미시 임은3길 6-10 | 문의 s753123@naver.com | 개인정보 보호책임자 유동현<br>
-    <a href="privacy.html" target="_blank" rel="noopener">개인정보 수집·이용 및 제공 동의 전문</a>
+    본 페이지는 손해평가사 교육과정 상담 신청을 받기 위한 광고 페이지입니다. 신청 정보는 유디에이치가 수집하여 동의 내용에 따라 교육기관에 전달되며, 상담은 교육기관에서 직접 진행합니다. 수강료 전액 환급과 합격전략집 제공은 교육기관의 선착순 이벤트로, 세부 조건은 상담 시 안내받으실 수 있습니다. 합격 후기 이미지는 교육기관이 제공한 자료입니다.<br><br>
+    회사명 유디에이치 | 사업자번호 458-10-01677 | 대표자 유동현<br>
+    주소 경상북도 구미시 임은3길 6-10 | 문의 s753123@naver.com<br>
+    <a href="privacy.html" target="_blank" rel="noopener">개인정보 수집·이용 및 제3자 제공 동의</a>
   </footer>
 </div>
 
@@ -251,7 +251,7 @@
 <div class="viewer" id="viewer"><button type="button" aria-label="닫기">×</button><img alt=""></div>
 
 <script>
-/* ===== 설정: Apps Script 웹앱 주소를 배포 후 여기에 붙여넣기 ===== */
+/* ===== 설정 ===== */
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwT0WyNMiN1a3zSsiaaqFNNsbokE55n3gvKacDjwhuTHsEdyrFLAstdp-drOoWbSBLz/exec';
 
 (function(){
@@ -325,7 +325,7 @@ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwT0WyNMiN1a3zSsiaaqFNNs
       return fetch(ENDPOINT, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(d) });
     }).then(function(){
       store('applied_tel', d.tel);
-      /* 당근 전환추적 코드가 있으면 여기에서 호출 */
+      /* 당근·네이버 전환추적 코드가 있으면 여기에서 호출 */
       done();
     }).catch(function(){
       btn.disabled = false; btn.textContent = '상담 신청하기';
