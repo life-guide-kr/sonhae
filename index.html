@@ -259,7 +259,9 @@ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwT0WyNMiN1a3zSsiaaqFNNs
   var tel = document.getElementById('f-tel');
   var agreeAll = document.getElementById('agreeAll');
   var ags = document.querySelectorAll('.ag');
-  var src = (new URLSearchParams(location.search).get('src') || 'direct').slice(0, 40);
+  var qs = new URLSearchParams(location.search);
+  // 유입소재: src 값 + 네이버 자동 추적 키워드(n_keyword)가 있으면 함께 기록
+  var src = ((qs.get('src') || 'direct') + (qs.get('n_keyword') ? '|' + qs.get('n_keyword') : '')).slice(0, 60);
 
   function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
 
