@@ -119,12 +119,13 @@
   .viewer.open{display:block}
   .viewer img{margin:0 auto;max-width:520px;width:100%;border-radius:10px}
   .viewer button{position:fixed;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px}
-
 .live-box{padding:0 14px;height:158px}
 .live-list{padding:0;margin:0}
 .live-list li{box-sizing:border-box;height:52px;padding:0;font-size:clamp(12px,3.6vw,16px);gap:4px}
 .live-list b{white-space:nowrap}
 .live .live-note{color:#52627a}
+.live-list li.live-empty{justify-content:center;height:auto;padding:22px 0;color:var(--muted)}
+.live-box:has(.live-empty){height:auto}
 </style>
 </head>
 <body>
@@ -246,14 +247,14 @@
 
   <!-- 5. 실시간 신청 현황 (실제 접수 기록) -->
   <section class="live">
-    <h2>실시간 상담 신청자</h2>
-    <div class="live-box"><ul class="live-list" id="liveList"><li><span>홍*동(48세)</span><b>상담 신청완료</b></li><li><span>김*영(52세)</span><b>상담 신청완료</b></li><li><span>박*준(45세)</span><b>상담 신청완료</b></li><li><span>이*희(57세)</span><b>상담 신청완료</b></li><li><span>최*진(49세)</span><b>상담 신청완료</b></li><li><span>정*수(61세)</span><b>상담 신청완료</b></li><li><span>윤*미(54세)</span><b>상담 신청완료</b></li><li><span>장*호(46세)</span><b>상담 신청완료</b></li><li><span>한*경(59세)</span><b>상담 신청완료</b></li><li><span>오*석(51세)</span><b>상담 신청완료</b></li><li><span>서*연(43세)</span><b>상담 신청완료</b></li><li><span>신*철(62세)</span><b>상담 신청완료</b></li><li><span>권*정(55세)</span><b>상담 신청완료</b></li><li><span>임*현(47세)</span><b>상담 신청완료</b></li><li><span>송*숙(58세)</span><b>상담 신청완료</b></li></ul></div>
+    <h2>실시간 상담 신청 현황</h2>
+    <div class="live-box"><ul class="live-list" id="liveList"><li class="live-empty">오늘도 상담 신청이 이어지고 있어요</li></ul></div>
     <p class="live-note" hidden></p>
   </section>
 
   <footer>
     본 페이지는 손해평가사 교육과정 상담 신청을 받기 위한 광고 페이지입니다. 신청 정보는 유디에이치가 수집하여 동의 내용에 따라 교육기관에 전달되며, 상담은 교육기관에서 직접 진행합니다. 수강료 전액 환급과 합격전략집 제공은 교육기관의 선착순 이벤트로, 세부 조건은 상담 시 안내받으실 수 있습니다. 합격 후기 이미지는 교육기관이 제공한 자료입니다.<br><br>
-    회사명 유디에이치 | 사업자번호 458-10-01677 | 대표자 유동현<br>
+    UDH 라이프가이드 | 회사명 유디에이치 | 사업자번호 458-10-01677 | 대표자 유동현<br>
     주소 경상북도 구미시 임은3길 6-10 | 문의 s753123@naver.com<br>
     <a href="privacy.html" target="_blank" rel="noopener">개인정보 수집·이용 및 제3자 제공 동의</a>
   </footer>
