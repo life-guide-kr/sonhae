@@ -91,16 +91,6 @@
   .form-box .btn{margin-top:12px;height:60px;font-size:20px}
   .btn:disabled{opacity:.6}
   .note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
-
-  .live{padding:30px 20px;background:#f4f6f9}
-  .live h2{text-align:center;margin-bottom:14px}
-  .live-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 18px;max-height:236px;overflow:hidden;position:relative}
-  .live-list{list-style:none}
-  .live-list li{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed #e6e9ef;font-size:16px;color:#3a4252}
-  .live-list li:last-child{border-bottom:0}
-  .live-list b{color:#b3261e;font-weight:800}
-  .live-empty{text-align:center;padding:22px 0;color:var(--muted);font-size:15px}
-  .live-note{font-size:12px;color:#97a0b0;text-align:center;margin-top:8px}
   footer{padding:22px 20px 96px;font-size:12px;color:#97a0b0;line-height:1.65;background:var(--bg)}
   footer a{color:#97a0b0}
 
@@ -119,13 +109,6 @@
   .viewer.open{display:block}
   .viewer img{margin:0 auto;max-width:520px;width:100%;border-radius:10px}
   .viewer button{position:fixed;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px}
-.live-box{padding:0 14px;height:158px}
-.live-list{padding:0;margin:0}
-.live-list li{box-sizing:border-box;height:52px;padding:0;font-size:clamp(12px,3.6vw,16px);gap:4px}
-.live-list b{white-space:nowrap}
-.live .live-note{color:#52627a}
-.live-list li.live-empty{justify-content:center;height:auto;padding:22px 0;color:var(--muted)}
-.live-box:has(.live-empty){height:auto}
 </style>
 </head>
 <body>
@@ -245,13 +228,6 @@
     </form>
   </section>
 
-  <!-- 5. 실시간 신청 현황 (실제 접수 기록) -->
-  <section class="live">
-    <h2>실시간 상담 신청 현황</h2>
-    <div class="live-box"><ul class="live-list" id="liveList"><li class="live-empty">오늘도 상담 신청이 이어지고 있어요</li></ul></div>
-    <p class="live-note" hidden></p>
-  </section>
-
   <footer>
     본 페이지는 손해평가사 교육과정 상담 신청을 받기 위한 광고 페이지입니다. 신청 정보는 유디에이치가 수집하여 동의 내용에 따라 교육기관에 전달되며, 상담은 교육기관에서 직접 진행합니다. 수강료 전액 환급과 합격전략집 제공은 교육기관의 선착순 이벤트로, 세부 조건은 상담 시 안내받으실 수 있습니다. 합격 후기 이미지는 교육기관이 제공한 자료입니다.<br><br>
     UDH 라이프가이드 | 회사명 유디에이치 | 사업자번호 458-10-01677 | 대표자 유동현<br>
@@ -355,39 +331,6 @@ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwT0WyNMiN1a3zSsiaaqFNNs
       alert('일시적인 오류로 접수되지 않았어요. 잠시 후 다시 시도해 주세요.');
     });
   });
-
-  (function(){
-    var ul=document.getElementById('liveList');
-    var title=ul.closest('section').querySelector('h2');
-    var note=ul.closest('section').querySelector('.live-note');
-    var motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-    var timer=setInterval(function(){
-      if(document.hidden || ul.children.length<=3) return;
-      ul.prepend(ul.lastElementChild);
-      if(!motion.matches && ul.animate) ul.animate(
-        [{transform:'translateY(-52px)'},{transform:'translateY(0)'}],
-        {duration:550,easing:'ease-in-out'});
-    },3000);
-    function refresh(){
-      if(document.hidden) return;
-      fetch(ENDPOINT+'?feed=1',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-        if(!j || !Array.isArray(j.list) || !j.list.length) return;
-        var rows=j.list.map(function(x){
-          var li=document.createElement('li'), label=document.createElement('span'), status=document.createElement('b');
-          label.textContent=x.date+' | '+x.age+' '+x.sex;
-          status.textContent='상담 신청완료';
-          li.append(label,status);
-          return li;
-        });
-        ul.replaceChildren.apply(ul,rows);
-        ul.parentElement.style.height=(Math.min(3,rows.length)*52+2)+'px';
-        title.textContent='실시간 상담 신청자';
-        note.hidden=false; note.textContent='실제 접수 기록이며, 개인정보 보호를 위해 연령대와 성별만 표시합니다';
-      }).catch(function(){});
-    }
-    refresh();
-    setInterval(refresh,60000);
-  })();
 
   var sticky = document.getElementById('sticky');
   if ('IntersectionObserver' in window){
